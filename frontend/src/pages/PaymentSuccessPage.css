@@ -1,0 +1,136 @@
+.success-page {
+  min-height: 100vh;
+  background: var(--color-neutral-50);
+  display: flex;
+  flex-direction: column;
+}
+
+.success-header {
+  background: white;
+  border-bottom: 1px solid var(--color-neutral-200);
+  padding: 16px 0;
+}
+
+.success-header .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.success-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+}
+
+.success-card {
+  background: white;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-neutral-200);
+  box-shadow: var(--shadow-xl);
+  padding: 56px 48px;
+  max-width: 520px;
+  width: 100%;
+  text-align: center;
+}
+
+.status-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.status-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.status-icon.loading {
+  background: rgba(44, 74, 110, 0.08);
+  color: var(--color-primary);
+}
+
+.status-icon.success {
+  background: var(--color-success-light);
+  color: var(--color-success);
+}
+
+.status-icon.error-icon {
+  background: var(--color-error-light);
+  color: var(--color-error);
+}
+
+.status-block h1 {
+  font-size: 26px;
+}
+
+.status-block p {
+  font-size: 16px;
+  color: var(--color-neutral-500);
+  line-height: 1.6;
+  max-width: 380px;
+}
+
+.status-primary {
+  font-size: 17px !important;
+  color: var(--color-neutral-700) !important;
+  font-weight: 500;
+}
+
+.processing-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 8px 0;
+  text-align: left;
+  width: 100%;
+  max-width: 340px;
+}
+
+.processing-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--color-neutral-500);
+}
+
+.processing-step.active {
+  color: var(--color-neutral-700);
+  font-weight: 500;
+}
+
+.step-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-neutral-300);
+  flex-shrink: 0;
+}
+
+.processing-step.active .step-dot {
+  background: var(--color-primary);
+}
+
+.status-note {
+  font-size: 13px !important;
+  color: var(--color-neutral-400) !important;
+}
+
+@media (max-width: 560px) {
+  .success-card {
+    padding: 40px 24px;
+  }
+}

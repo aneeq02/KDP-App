@@ -1,0 +1,32 @@
+# ─── Claude Code ────────────────────────────────────────────────────────────
+.claude/
+
+# ─── Test / scratch files ────────────────────────────────────────────────────
+test doc/
+dist/
+
+# ─── Python backend ──────────────────────────────────────────────────────────
+backend/.env
+backend/__pycache__/
+backend/*.py[cod]
+backend/*.pyo
+backend/test_output.docx
+*.egg-info/
+.venv/
+venv/
+env/
+
+# ─── Node / Frontend ─────────────────────────────────────────────────────────
+frontend/.env
+frontend/node_modules/
+frontend/dist/
+frontend/tsconfig.*.tsbuildinfo
+frontend/vite.config.ts.timestamp-*
+
+# ─── OS / Editor ─────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
