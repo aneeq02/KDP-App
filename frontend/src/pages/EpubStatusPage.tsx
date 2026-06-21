@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { BookMarked, CheckCircle, Loader, Download, AlertCircle } from 'lucide-react'
-import { supabase, type EpubOrder } from '../lib/supabase'
+import type { EpubOrder } from '../lib/supabase'
 import './StatusPage.css'
 
 export default function EpubStatusPage() {
@@ -30,15 +30,22 @@ export default function EpubStatusPage() {
 
   async function fetchOrder() {
     try {
-      const { data, error: fetchError } = await supabase
-        .from('epub_orders')
-        .select('*')
-        .eq('id', id)
-        .maybeSingle()
+      const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string
+      const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string
 
-      if (fetchError) throw fetchError
-      if (!data) {
-        setError('Order not found. Please check your link.')
+      const res = await fetch(`${supabaseUrl}/functions/v1/get-epub-status`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${supabaseKey}`,
+          'apikey': supabaseKey,
+        },
+        body: JSON.stringify({ order_id: id }),
+      })
+
+      const data = await res.json()
+      if (!res.ok) {
+        setError(res.status === 404 ? 'Order not found. Please check your link.' : 'Could not load your order. Please try again.')
         setLoading(false)
         return
       }

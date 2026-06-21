@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams, useNavigate } from 'react-router-dom'
 import { CheckCircle, Loader, BookMarked, AlertCircle } from 'lucide-react'
-import { supabase } from '../lib/supabase'
 import './PaymentSuccessPage.css'
 
 export default function EpubPaymentSuccessPage() {
@@ -51,15 +50,22 @@ export default function EpubPaymentSuccessPage() {
   async function pollForCompletion() {
     let attempts = 0
     const maxAttempts = 60
+    const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string
+    const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string
 
     const interval = setInterval(async () => {
       attempts++
       try {
-        const { data } = await supabase
-          .from('epub_orders')
-          .select('status')
-          .eq('id', orderId)
-          .single()
+        const res = await fetch(`${supabaseUrl}/functions/v1/get-epub-status`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${supabaseKey}`,
+            'apikey': supabaseKey,
+          },
+          body: JSON.stringify({ order_id: orderId }),
+        })
+        const data = await res.json()
 
         if (data?.status === 'completed') {
           clearInterval(interval)
